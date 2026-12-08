@@ -85,17 +85,21 @@ function TrackHero({ t, track }: { t: Dictionary; track: TrackId }) {
           </div>
 
           <div
-            className={`price-card animate-fade-up order-first rounded-3xl border p-6 sm:p-9 lg:order-none ${
-              light ? "border-ink/10 bg-white" : "border-white/10 bg-white/[0.04]"
+            className={`price-card animate-fade-up rounded-3xl border p-6 sm:p-9 ${
+              light ? "order-first border-ink/10 bg-white lg:order-none" : "border-white/10 bg-white/[0.04]"
             }`}
             style={{ animationDelay: "0.25s" }}
           >
-            <PriceBadge
-              lead={data.hero.priceLabel}
-              amount={data.hero.price}
-              tone={light ? "signal" : "calm"}
-              size="lg"
-            />
+            {light ? (
+              <PriceBadge lead={data.hero.priceLabel} amount={data.hero.price} />
+            ) : (
+              <>
+                <p className="text-sm font-medium text-white/55">{data.hero.priceLabel}</p>
+                <p className="mt-2 font-display text-[clamp(3.5rem,11vw,6.5rem)] font-medium leading-none tracking-[-0.04em]">
+                  {data.hero.price}
+                </p>
+              </>
+            )}
             <p className={`mt-7 leading-relaxed text-pretty ${light ? "text-ink/65" : "text-white/60"}`}>
               {data.hero.priceNote}
             </p>

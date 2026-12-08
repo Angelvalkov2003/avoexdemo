@@ -57,34 +57,3 @@ export function CountUp({ value, className, duration = 1300 }: { value: string; 
     </span>
   );
 }
-
-/** A soft light that follows the pointer inside its parent (mouse and pen only). */
-export function PointerGlow({ className }: { className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const glow = ref.current;
-    const host = glow?.parentElement;
-    if (!glow || !host || reducedMotion()) return;
-
-    const move = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
-      const r = host.getBoundingClientRect();
-      glow.style.setProperty("--gx", `${e.clientX - r.left}px`);
-      glow.style.setProperty("--gy", `${e.clientY - r.top}px`);
-      glow.dataset.on = "true";
-    };
-    const leave = () => {
-      delete glow.dataset.on;
-    };
-
-    host.addEventListener("pointermove", move);
-    host.addEventListener("pointerleave", leave);
-    return () => {
-      host.removeEventListener("pointermove", move);
-      host.removeEventListener("pointerleave", leave);
-    };
-  }, []);
-
-  return <span ref={ref} aria-hidden="true" className={`pointer-glow ${className ?? ""}`} />;
-}

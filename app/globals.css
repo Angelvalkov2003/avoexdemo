@@ -128,27 +128,449 @@ body {
   }
 }
 
-/* ---------- Chooser (home first screen) ---------- */
-
-/* The two halves wipe open from the seam, then the question rises word by word. */
-.chooser-side--web {
-  animation: wipe-from-right 1s cubic-bezier(0.76, 0, 0.24, 1) both;
+/* ---------- Home first screen: two worlds (ChoiceStage) ----------
+   The border between them is --seam (the width of the websites half). It is registered so it can
+   animate, which moves the halves, the line and the medallion together. */
+@property --seam {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
 }
 
-.chooser-side--software {
-  animation: wipe-from-left 1s cubic-bezier(0.76, 0, 0.24, 1) both;
+.choice {
+  --seam: 50%;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.2, 1);
+  display: flex;
+  height: calc(100svh - 4.5rem);
+  min-height: 600px;
+  max-height: 920px;
+  transition: --seam 900ms var(--ease-io);
 }
 
-@keyframes wipe-from-right {
-  from {
-    clip-path: inset(0 0 0 100%);
+.choice-panel {
+  --vz: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: 3.5rem 2.5rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.choice-panel--web {
+  flex: 0 0 var(--seam);
+  padding-right: 4.75rem;
+  /* The light curtain opens on load. */
+  animation: choice-curtain 1100ms var(--ease-io) both;
+}
+
+.choice-panel--software {
+  flex: 1 1 0;
+  padding-left: 4.75rem;
+}
+
+.choice-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.choice-title {
+  margin-top: 1.5rem;
+  max-width: 15ch;
+  font-size: clamp(1.9rem, 2.9vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.choice-text {
+  margin-top: 1rem;
+  max-width: 34ch;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.choice-actions {
+  margin-top: 1.75rem;
+}
+
+.choice-in {
+  animation: fade-up 800ms var(--ease-out) var(--d, 0ms) both;
+}
+
+.choice-vert,
+.choice-switch {
+  display: none;
+}
+
+/* Drawings: parallax (wrapper) → entrance and float (the drawing). */
+.choice-parallax {
+  transform: translate3d(calc(var(--mx, 0) * var(--depth, 12px)), calc(var(--my, 0) * var(--depth, 12px) * 0.6), 0);
+  transition:
+    transform 500ms var(--ease-out),
+    scale 900ms var(--ease-io);
+}
+
+.choice-visual {
+  zoom: var(--vz);
+  transition:
+    zoom 900ms var(--ease-io),
+    opacity 600ms var(--ease-out);
+}
+
+.choice-panel--web .choice-visual {
+  width: 320px;
+  animation:
+    choice-visual-in 1300ms var(--ease-out) 350ms both,
+    choice-float 7s ease-in-out 1.7s infinite;
+}
+
+.choice-panel--software .choice-visual {
+  width: 400px;
+  animation:
+    choice-visual-in 1300ms var(--ease-out) 500ms both,
+    choice-float 6s ease-in-out 1.9s infinite;
+}
+
+.choice-badge {
+  position: relative;
+  z-index: 2;
+  margin-top: -2.5rem;
+}
+
+.choice-cta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3.25rem;
+  padding: 0 1.6rem;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 400ms var(--ease-out),
+    color 400ms var(--ease-out);
+}
+
+.choice-cta--dark {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.choice-cta--light {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.choice-cta:focus-visible {
+  outline: 2px solid var(--color-peri);
+  outline-offset: 3px;
+}
+
+.choice-arrow {
+  transition: transform 500ms var(--ease-out);
+}
+
+/* The seam: a thin line and the medallion. */
+.choice-divider {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: var(--seam);
+  width: 2px;
+  translate: -50% 0;
+  background: linear-gradient(180deg, var(--color-signal), var(--color-peri) 60%, var(--color-sky));
+  pointer-events: none;
+  transform-origin: top;
+  animation: choice-line 1000ms var(--ease-io) 700ms both;
+}
+
+.choice-medallion {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: var(--seam);
+  display: grid;
+  place-items: center;
+  width: 124px;
+  height: 124px;
+  border: 2px solid var(--color-peri);
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 24px 50px -24px rgba(10, 13, 28, 0.6);
+  pointer-events: none;
+  translate: -50% -50%;
+  animation: choice-medallion-in 900ms cubic-bezier(0.3, 1.5, 0.5, 1) 1150ms both;
+}
+
+.choice-ring {
+  animation: choice-spin 26s linear infinite;
+}
+
+.choice-mark {
+  transition: rotate 900ms var(--ease-io);
+}
+
+/* Tablets and short laptop screens: smaller drawings so everything fits. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .choice-panel--web {
+    --vz: 0.78;
   }
-  to {
-    clip-path: inset(0 0 0 0);
+  .choice-panel--software {
+    --vz: 0.62;
   }
 }
 
-@keyframes wipe-from-left {
+@media (min-width: 1200px) and (max-height: 860px) {
+  .choice-panel {
+    --vz: 0.82;
+  }
+}
+
+/* Computer: hover with a mouse widens the chosen world, the other steps back. */
+@media (hover: hover) and (min-width: 768px) {
+  .choice:has(.choice-panel--web:hover) {
+    --seam: 58%;
+  }
+  .choice:has(.choice-panel--software:hover) {
+    --seam: 42%;
+  }
+  .choice:has(.choice-panel:hover) .choice-panel:not(:hover) .choice-body {
+    opacity: 0.45;
+  }
+  .choice:has(.choice-panel:hover) .choice-panel:not(:hover) .choice-visual {
+    opacity: 0.7;
+  }
+  .choice-panel:hover .choice-cta--dark {
+    background: var(--color-signal);
+  }
+  .choice-panel:hover .choice-cta--light {
+    background: var(--color-peri);
+  }
+  .choice-panel:hover .choice-arrow {
+    transform: translateX(5px);
+  }
+  .choice:has(.choice-panel--web:hover) .choice-mark {
+    rotate: -25deg;
+  }
+  .choice:has(.choice-panel--software:hover) .choice-mark {
+    rotate: 25deg;
+  }
+}
+
+/* Phone: two halves side by side plus a switch at the bottom.
+   none: 50/50 with drawing, price and title; the seam breathes as a hint.
+   web / software: the chosen world takes ~3/4 and shows its text and button; the other folds to a strip. */
+@media (max-width: 767px) {
+  .choice {
+    min-height: 560px;
+    max-height: 820px;
+  }
+  .choice[data-choice="none"] {
+    animation: choice-breathe 3.6s ease-in-out 2.4s infinite;
+  }
+  .choice[data-choice="web"] {
+    --seam: 76%;
+  }
+  .choice[data-choice="software"] {
+    --seam: 24%;
+  }
+  .choice-panel,
+  .choice-panel--web,
+  .choice-panel--software {
+    justify-content: center;
+    padding: 6.5rem 0.75rem 6rem;
+  }
+  .choice-panel[data-state="open"] {
+    cursor: auto;
+  }
+  .choice-panel--web {
+    --vz: 0.5;
+  }
+  .choice-panel--software {
+    --vz: 0.4;
+  }
+  .choice-panel--web[data-state="open"] {
+    --vz: 0.78;
+  }
+  .choice-panel--software[data-state="open"] {
+    --vz: 0.66;
+  }
+  .choice-panel[data-state="closed"] {
+    --vz: 0.22;
+    justify-content: flex-start;
+    padding-top: 7.5rem;
+  }
+  .choice-badge {
+    margin-top: -1.25rem;
+  }
+  .choice-panel[data-state="open"] .choice-badge {
+    scale: 1.2;
+    margin-block: -0.5rem 0.75rem;
+  }
+  .choice-title {
+    margin-top: 1rem;
+    font-size: clamp(0.82rem, 3.9vw, 1rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    transition: font-size 700ms var(--ease-io);
+  }
+  .choice-panel[data-state="open"] .choice-title {
+    font-size: clamp(1.1rem, 5.6vw, 1.55rem);
+  }
+  .choice-more {
+    display: none;
+  }
+  .choice-panel[data-state="open"] .choice-more {
+    display: block;
+  }
+  .choice-panel[data-state="open"] .choice-text {
+    max-width: min(32ch, 66vw);
+    font-size: 0.9rem;
+    animation: fade-up 600ms var(--ease-out) 380ms both;
+  }
+  .choice-panel[data-state="open"] .choice-actions {
+    margin-top: 1.25rem;
+    animation: fade-up 600ms var(--ease-out) 500ms both;
+  }
+  .choice-cta {
+    height: 2.9rem;
+    padding: 0 1.15rem;
+    font-size: 0.875rem;
+  }
+
+  /* Short phones: no description and smaller drawings, so the button stays above the switch. */
+  @media (max-height: 720px) {
+    .choice-panel[data-state="open"] .choice-text {
+      display: none;
+    }
+    .choice-panel--web[data-state="open"] {
+      --vz: 0.6;
+    }
+    .choice-panel--software[data-state="open"] {
+      --vz: 0.55;
+    }
+    .choice-panel[data-state="open"] .choice-badge {
+      scale: 1.05;
+    }
+  }
+
+  /* A folded world: small drawing plus a vertical label. visibility, not opacity:
+     the entrance animation's fill mode holds opacity at 1. */
+  .choice-panel[data-state="closed"] .choice-title,
+  .choice-panel[data-state="closed"] .choice-badge {
+    position: absolute;
+    visibility: hidden;
+  }
+  .choice-panel[data-state="closed"] .choice-body {
+    opacity: 0.85;
+  }
+  .choice-panel[data-state="closed"] .choice-vert {
+    display: block;
+    margin-top: 1.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    animation: fade-up 600ms var(--ease-out) 350ms both;
+  }
+  .choice-panel--web[data-state="closed"] .choice-vert {
+    rotate: 180deg;
+  }
+
+  .choice-medallion {
+    top: 3.4rem;
+    width: 80px;
+    height: 80px;
+  }
+  /* A full turn on every choice: the mark always lands upright. */
+  .choice[data-choice="web"] .choice-mark {
+    rotate: -360deg;
+  }
+  .choice[data-choice="software"] .choice-mark {
+    rotate: 360deg;
+  }
+
+  .choice-switch {
+    position: absolute;
+    z-index: 4;
+    bottom: 1.25rem;
+    left: 50%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(300px, calc(100% - 2.5rem));
+    height: 3.25rem;
+    padding: 4px;
+    border: 1px solid rgba(10, 13, 28, 0.12);
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: 0 16px 40px -18px rgba(10, 13, 28, 0.6);
+    translate: -50% 0;
+    animation:
+      fade-up 700ms var(--ease-out) 1300ms both,
+      choice-pulse 2.4s ease-out 2.6s infinite;
+  }
+  .choice:not([data-choice="none"]) .choice-switch {
+    animation: none;
+  }
+  .choice-switch button {
+    position: relative;
+    z-index: 1;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    transition: color 500ms var(--ease-io);
+  }
+  .choice-switch button.is-on {
+    color: #fff;
+  }
+  .choice-switch button:focus-visible {
+    outline: 2px solid var(--color-peri);
+    outline-offset: 2px;
+  }
+  .choice-switch-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 9999px;
+    background: var(--color-signal);
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      translate 700ms var(--ease-io),
+      opacity 400ms var(--ease-out),
+      scale 500ms var(--ease-io),
+      background-color 700ms var(--ease-io);
+  }
+  .choice[data-choice="web"] .choice-switch-thumb,
+  .choice[data-choice="software"] .choice-switch-thumb {
+    opacity: 1;
+    scale: 1;
+  }
+  .choice[data-choice="software"] .choice-switch-thumb {
+    translate: 100% 0;
+    background: var(--color-ink);
+  }
+}
+
+@keyframes choice-curtain {
   from {
     clip-path: inset(0 100% 0 0);
   }
@@ -157,67 +579,75 @@ body {
   }
 }
 
-.chooser-heading {
-  animation: fade-in 0.8s ease 0.3s both;
-}
-
-@keyframes fade-in {
+@keyframes choice-line {
   from {
-    opacity: 0;
-  }
-}
-
-/* Words rise out of a mask. */
-.split-word-mask {
-  display: inline-block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-  vertical-align: top;
-}
-
-.split-word {
-  display: inline-block;
-  animation: word-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes word-up {
-  from {
-    transform: translate3d(0, 105%, 0) rotate(4deg);
+    transform: scaleY(0);
   }
   to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes choice-medallion-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -90deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes choice-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes choice-breathe {
+  0%,
+  100% {
+    --seam: 50%;
+  }
+  30% {
+    --seam: 54%;
+  }
+  70% {
+    --seam: 46%;
+  }
+}
+
+@keyframes choice-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 25, 44, 0.5);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(232, 25, 44, 0);
+  }
+}
+
+@keyframes choice-visual-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9) rotate(-4deg);
+  }
+  to {
+    opacity: 1;
     transform: none;
   }
 }
 
-.chooser-visual > * {
-  animation: fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
-}
-
-.chooser-side--software .chooser-visual > * {
-  animation-delay: 0.7s;
-}
-
-.chooser-title,
-.chooser-cta {
-  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
-}
-
-.chooser-cta {
-  animation-delay: 0.95s;
-}
-
-/* Phones: both halves stay side by side, so the drawings shrink to fit. */
-@media (max-width: 639px) {
-  .chooser-visual > * {
-    zoom: 0.52;
+@keyframes choice-float {
+  0%,
+  100% {
+    translate: 0 0;
   }
-}
-
-/* Laptops: shrink the drawings so both halves fit above the fold. */
-@media (min-width: 768px) and (max-height: 960px) {
-  .chooser-visual > * {
-    zoom: 0.78;
+  50% {
+    translate: 0 -10px;
   }
 }
 
@@ -281,18 +711,15 @@ body {
   }
 }
 
-.chooser-side--web:hover .web-visual-ad--a,
-.chooser-side--web:focus-visible .web-visual-ad--a {
+.choice-panel--web:hover .web-visual-ad--a {
   transform: translate(10px, -12px) rotate(6deg);
 }
 
-.chooser-side--web:hover .web-visual-ad--b,
-.chooser-side--web:focus-visible .web-visual-ad--b {
+.choice-panel--web:hover .web-visual-ad--b {
   transform: translate(-10px, 10px) rotate(-7deg);
 }
 
-.chooser-side--web:hover .web-visual-card,
-.chooser-side--web:focus-visible .web-visual-card {
+.choice-panel--web:hover .web-visual-card {
   transform: translateY(-4px);
 }
 
@@ -321,13 +748,11 @@ body {
   }
 }
 
-.chooser-side--software:hover .software-visual-flow,
-.chooser-side--software:focus-visible .software-visual-flow {
+.choice-panel--software:hover .software-visual-flow {
   animation-duration: 0.5s;
 }
 
-.chooser-side--software:hover .software-visual-core,
-.chooser-side--software:focus-visible .software-visual-core {
+.choice-panel--software:hover .software-visual-core {
   transform: scale(1.08);
 }
 
@@ -337,76 +762,76 @@ body {
   }
 }
 
-/* Pointer spotlight (PointerGlow). */
-.pointer-glow {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.pointer-glow--light {
-  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(232, 25, 44, 0.1), transparent 65%);
-}
-
-.pointer-glow--dark {
-  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(147, 162, 255, 0.16), transparent 65%);
-}
-
-.pointer-glow[data-on] {
-  opacity: 1;
-}
-
-/* ---------- Price badge ---------- */
+/* ---------- Website price badge ---------- */
 
 .price-badge {
-  transform: rotate(-3deg);
-  transform-origin: left bottom;
-  animation: badge-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s both;
-}
-
-.price-badge--signal {
+  transform: rotate(-4deg);
   background: linear-gradient(135deg, var(--color-signal-hot) 0%, var(--color-signal) 55%, #b80f20 100%);
   box-shadow:
-    0 18px 40px -18px rgba(232, 25, 44, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    0 22px 44px -18px rgba(232, 25, 44, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  animation:
+    badge-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s both,
+    badge-nudge 5s ease-in-out 3s infinite;
 }
 
-.price-badge--calm {
-  background: linear-gradient(135deg, #b7c1ff 0%, var(--color-peri) 60%, var(--color-sky) 130%);
-  box-shadow: 0 18px 40px -20px rgba(147, 162, 255, 0.7);
-}
-
-/* A light sweep crossing the badge every few seconds. */
-.price-badge::after {
-  content: "";
-  position: absolute;
-  inset: -20% auto -20% 0;
-  width: 45%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-  transform: translateX(-160%) skewX(-18deg);
-  animation: sheen 3.8s ease-in-out 1.8s infinite;
-  z-index: 0;
-}
-
-.price-badge--signal::before {
+/* The pulse ring around the badge. */
+.price-badge::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 0 0 0 rgba(232, 25, 44, 0.55);
   animation: badge-ring 2.6s ease-out 1.6s infinite;
+  pointer-events: none;
+}
+
+/* A light sweep crossing the badge every few seconds, clipped to the badge. */
+.price-badge-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.price-badge-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  animation: sheen 3.8s ease-in-out 1.8s infinite;
 }
 
 @keyframes badge-in {
   from {
     opacity: 0;
-    transform: rotate(-14deg) scale(0.5);
+    transform: rotate(-16deg) scale(0.4);
   }
   to {
     opacity: 1;
-    transform: rotate(-3deg) scale(1);
+    transform: rotate(-4deg) scale(1);
+  }
+}
+
+/* Every few seconds the sticker gives a short shake to catch the eye. */
+@keyframes badge-nudge {
+  0%,
+  82%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  86% {
+    rotate: 5deg;
+    scale: 1.08;
+  }
+  90% {
+    rotate: -4deg;
+  }
+  94% {
+    rotate: 2deg;
   }
 }
 
@@ -422,33 +847,38 @@ body {
 
 @keyframes badge-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(232, 25, 44, 0.5);
+    box-shadow: 0 0 0 0 rgba(232, 25, 44, 0.55);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 16px rgba(232, 25, 44, 0);
-  }
-}
-
-.chooser-side:hover .price-badge,
-.price-card:hover .price-badge {
-  animation: badge-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s both, wiggle 0.6s ease-in-out;
-}
-
-@keyframes wiggle {
-  0%,
-  100% {
-    rotate: 0deg;
-  }
-  25% {
-    rotate: 3deg;
-  }
-  60% {
-    rotate: -2deg;
+    box-shadow: 0 0 0 18px rgba(232, 25, 44, 0);
   }
 }
 
 /* ---------- Site-wide motion ---------- */
+
+/* Headings that rise word by word out of a mask (SplitWords). */
+.split-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.split-word {
+  display: inline-block;
+  animation: word-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes word-up {
+  from {
+    transform: translate3d(0, 105%, 0) rotate(4deg);
+  }
+  to {
+    transform: none;
+  }
+}
 
 /* Reading progress along the bottom of the header (scroll-driven, no JS). */
 .scroll-progress {
@@ -550,13 +980,18 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chooser-side--web,
-  .chooser-side--software,
-  .chooser-heading,
+  .choice,
+  .choice-panel--web,
+  .choice-in,
+  .choice-visual,
+  .choice-divider,
+  .choice-medallion,
+  .choice-ring,
+  .choice-switch,
+  .choice-panel .choice-text,
+  .choice-panel .choice-actions,
+  .choice-vert,
   .split-word,
-  .chooser-visual > *,
-  .chooser-title,
-  .chooser-cta,
   .web-visual-ad--a,
   .web-visual-ad--b,
   .web-visual-type,
@@ -565,12 +1000,12 @@ body {
   .software-visual-pulse,
   .price-badge,
   .price-badge::before,
-  .price-badge::after,
+  .price-badge-sheen::after,
   .scroll-progress {
     animation: none !important;
   }
-  .price-badge {
-    transform: rotate(-3deg);
+  .choice {
+    transition: none;
   }
   .draw-line::before,
   .hover-sheen::after,
