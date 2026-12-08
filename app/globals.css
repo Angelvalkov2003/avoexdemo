@@ -388,11 +388,17 @@ body {
   .choice[data-choice="software"] {
     --seam: 24%;
   }
+  /* Centred while it fits; when a world is taller than its half it overflows at the top
+     (the drawing gets cropped), never at the bottom under the switch. The auto margins
+     centre the body; once space runs out they drop to zero and flex-end takes over. */
   .choice-panel,
   .choice-panel--web,
   .choice-panel--software {
-    justify-content: center;
+    justify-content: flex-end;
     padding: 6.5rem 0.75rem 6rem;
+  }
+  .choice-body {
+    margin-block: auto;
   }
   .choice-panel[data-state="open"] {
     cursor: auto;
@@ -413,6 +419,9 @@ body {
     --vz: 0.22;
     justify-content: flex-start;
     padding-top: 7.5rem;
+  }
+  .choice-panel[data-state="closed"] .choice-body {
+    margin-block: 0;
   }
   .choice-badge {
     margin-top: -1.25rem;
@@ -450,6 +459,16 @@ body {
     height: 2.9rem;
     padding: 0 1.15rem;
     font-size: 0.875rem;
+  }
+
+  /* Medium phones: slightly smaller drawings, so the button keeps clear of the switch. */
+  @media (max-height: 820px) {
+    .choice-panel--web[data-state="open"] {
+      --vz: 0.68;
+    }
+    .choice-panel--software[data-state="open"] {
+      --vz: 0.6;
+    }
   }
 
   /* Short phones: no description and smaller drawings, so the button stays above the switch. */

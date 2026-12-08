@@ -5,11 +5,9 @@ import { CONTACT } from "./contactLinks";
 import { Facebook, LinkedIn, LogoMark, Mail, WhatsApp } from "./icons";
 
 export default function Footer({ t, page }: { t: Dictionary; page: Page }) {
-  const home = pagePath(t.locale, "home");
   const links = [
     { href: pagePath(t.locale, "websites"), label: t.tracks.web.label },
     { href: pagePath(t.locale, "software"), label: t.tracks.software.label },
-    { href: page === "home" ? "#team" : `${home}#team`, label: t.nav.team },
     { href: "#process", label: t.nav.process },
     { href: "#faq", label: t.nav.faq },
     { href: "#contact", label: t.contact.eyebrow },

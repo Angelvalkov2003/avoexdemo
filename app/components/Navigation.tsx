@@ -57,7 +57,6 @@ export default function Navigation({ t, page }: { t: Dictionary; page: Page }) {
       ? [
           { href: pagePath(locale, "websites"), label: t.tracks.web.label },
           { href: pagePath(locale, "software"), label: t.tracks.software.label },
-          { href: "#team", label: nav.team },
           { href: "#process", label: nav.process },
           { href: "#faq", label: nav.faq },
         ]

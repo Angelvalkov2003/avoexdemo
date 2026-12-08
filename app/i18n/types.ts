@@ -150,7 +150,6 @@ export interface Dictionary {
       service: string;
       services: { value: string; label: string }[];
       budget: string;
-      budgetPlaceholder: string;
       message: string;
       messagePlaceholder: string;
       submit: string;

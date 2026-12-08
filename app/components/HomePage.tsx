@@ -6,7 +6,6 @@ import FAQ from "./FAQ";
 import Footer from "./Footer";
 import Navigation from "./Navigation";
 import Process from "./Process";
-import Team from "./Team";
 import Why from "./Why";
 import { JsonLd } from "./seo";
 
@@ -18,7 +17,6 @@ export default function HomePage({ t }: { t: Dictionary }) {
         <Chooser t={t} />
         <ClientsStrip t={t} />
         <Why t={t} />
-        <Team t={t} />
         <Process t={t} />
         <FAQ faq={t.faq} />
         <Contact t={t} />

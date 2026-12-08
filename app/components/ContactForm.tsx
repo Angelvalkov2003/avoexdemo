@@ -117,7 +117,6 @@ export default function ContactForm({
           className={field}
           value={values.budget}
           onChange={set("budget")}
-          placeholder={form.budgetPlaceholder}
         />
       </div>
 

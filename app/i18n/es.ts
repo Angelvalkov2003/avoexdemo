@@ -387,7 +387,6 @@ export const es: Dictionary = {
         { value: "other", label: "Otra cosa" },
       ],
       budget: "Presupuesto (opcional)",
-      budgetPlaceholder: "p. ej. €2.000–5.000",
       message: "Detalles del proyecto",
       messagePlaceholder: "¿Qué estás construyendo y qué debe lograr?",
       submit: "Enviar mensaje",

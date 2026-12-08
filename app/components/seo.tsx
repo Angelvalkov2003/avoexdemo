@@ -150,7 +150,6 @@ function structuredData(t: Dictionary, page: Page) {
       },
       knowsAbout: ["Web Development", "Web Design", "E-commerce", "Digital Marketing", "SEO", "Custom Software", "AI Automation", "SaaS", "Cybersecurity"],
       founder: { "@type": "Person", name: "Angel Valkov", jobTitle: "CEO" },
-      employee: t.team.members.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role })),
       sameAs: [CONTACT.linkedin, CONTACT.facebook],
       hasOfferCatalog: { "@type": "OfferCatalog", name: SITE_NAME, itemListElement: offers },
     },
