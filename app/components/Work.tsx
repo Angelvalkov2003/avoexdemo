@@ -1,18 +1,29 @@
-import type { Dictionary } from "../i18n/dictionaries";
+import type { Dictionary, FeaturedProject } from "../i18n/dictionaries";
 import { ArrowUpRight, Check, GitHub, MapPin } from "./icons";
 import Image from "next/image";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
-export default function Work({ t }: { t: Dictionary }) {
+/** Big project cards on a dark band. */
+export default function Work({
+  t,
+  projects,
+  title,
+  subtitle,
+}: {
+  t: Dictionary;
+  projects: FeaturedProject[];
+  title: string;
+  subtitle: string;
+}) {
   return (
     <section id="work" className="relative overflow-hidden bg-ink py-24 text-white sm:py-32">
       <div className="pointer-events-none absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-peri-strong/10 blur-[140px]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading dark eyebrow={t.work.eyebrow} title={t.work.title} subtitle={t.work.subtitle} />
+        <SectionHeading dark eyebrow={t.work.eyebrow} title={title} subtitle={subtitle} />
 
         <div className="mt-16 space-y-6">
-          {t.work.featured.map((p, i) => (
+          {projects.map((p, i) => (
             <Reveal key={p.id}>
               <article className="group grid gap-8 rounded-[28px] border border-white/10 bg-white/[0.03] p-5 sm:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:p-10">
                 <div
@@ -34,8 +45,7 @@ export default function Work({ t }: { t: Dictionary }) {
 
                 <div className="flex flex-col">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/50">
-                    <span className="font-display text-white/30">0{i + 1}</span>
-                    <span className="inline-flex items-center gap-1.5">
+                                        <span className="inline-flex items-center gap-1.5">
                       <MapPin className="h-4 w-4" />
                       {p.location}
                     </span>

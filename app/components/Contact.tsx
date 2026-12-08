@@ -5,7 +5,7 @@ import { ArrowUpRight, Facebook, LinkedIn, Mail, WhatsApp } from "./icons";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
-export default function Contact({ t }: { t: Dictionary }) {
+export default function Contact({ t, defaultService }: { t: Dictionary; defaultService?: string }) {
   const channels = [
     { href: `mailto:${CONTACT.email}`, label: CONTACT.email, Icon: Mail },
     { href: CONTACT.whatsapp, label: `WhatsApp · ${CONTACT.phoneDisplay}`, Icon: WhatsApp },
@@ -44,7 +44,7 @@ export default function Contact({ t }: { t: Dictionary }) {
 
         <Reveal delay={0.1}>
           <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-6 backdrop-blur sm:p-10">
-            <ContactForm form={t.contact.form} locale={t.locale} />
+            <ContactForm form={t.contact.form} locale={t.locale} defaultService={defaultService} />
           </div>
         </Reveal>
       </div>

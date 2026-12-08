@@ -13,11 +13,14 @@ const label = "mb-2 block text-sm font-medium text-white/70";
 export default function ContactForm({
   form,
   locale,
+  defaultService = "",
 }: {
   form: Dictionary["contact"]["form"];
   locale: Locale;
+  defaultService?: string;
 }) {
-  const [values, setValues] = useState(EMPTY);
+  const initial = { ...EMPTY, serviceType: defaultService };
+  const [values, setValues] = useState(initial);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   const set = (key: keyof typeof EMPTY) => (
@@ -34,7 +37,7 @@ export default function ContactForm({
         body: JSON.stringify({ ...values, locale }),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      setValues(EMPTY);
+      setValues(initial);
       setStatus("success");
     } catch (error) {
       console.error("Error submitting form:", error);

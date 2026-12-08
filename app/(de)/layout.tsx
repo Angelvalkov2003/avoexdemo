@@ -6,7 +6,7 @@ export const metadata = buildMetadata(de);
 
 export default function GermanLayout({ children }: { children: React.ReactNode }) {
   return (
-    <RootShell locale="de" t={de}>
+    <RootShell locale="de">
       {children}
     </RootShell>
   );

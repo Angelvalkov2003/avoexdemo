@@ -1,12 +1,15 @@
+import * as tNl from "./tracks/nl";
 import { LOGOS, PHOTOS, SITE_URLS } from "./assets";
 import type { Dictionary } from "./types";
 
 export const nl: Dictionary = {
   locale: "nl",
+  choose: tNl.choose,
+  tracks: tNl.tracks,
   meta: {
-    title: "Avoex — Websites, maatwerksoftware & AI-automatisering",
+    title: "Websites, maatwerksoftware & AI-automatisering | Avoex",
     description:
-      "Avoex is een senior softwarestudio opgericht in 2024. We ontwerpen en bouwen snelle websites, e-commerce, maatwerksoftware en AI-automatisering voor bedrijven in het Verenigd Koninkrijk, Nederland, Turkije en Bulgarije.",
+      "Avoex bouwt snelle websites, webshops, maatwerksoftware en AI-automatisering voor bedrijven in Nederland, het VK, Turkije en Bulgarije. Senior team.",
     ogLocale: "nl_NL",
   },
   nav: {
@@ -39,63 +42,8 @@ export const nl: Dictionary = {
     ],
   },
   clients: { label: "Vertrouwd door teams in heel Europa" },
-  services: {
-    eyebrow: "Wat we doen",
-    title: "Alles wat je bedrijf nodig heeft om online te winnen.",
-    subtitle:
-      "Eén team, van de eerste schets tot productie en verder. Geen overdrachten, geen bureaus achter het bureau.",
-    items: [
-      {
-        id: "web",
-        title: "Websites & e-commerce",
-        description:
-          "Snelle, SEO-klare websites, webshops en boekingsplatforms die bezoekers omzetten in betalende klanten.",
-        bullets: [
-          "Maatwerkdesign — geen generieke templates",
-          "Webshops, betalingen & voorraad",
-          "Boekingssystemen & digitale menu's",
-          "SEO, analytics & Core Web Vitals",
-        ],
-      },
-      {
-        id: "software",
-        title: "Maatwerksoftware",
-        description:
-          "Interne platforms, dashboards, CRM's en SaaS-producten gebouwd voor echte data en echte groei.",
-        bullets: [
-          "Managementsystemen & CRM's",
-          "Dashboards, rapportages & databeheer",
-          "API's & integraties met derden",
-          "Cloudarchitectuur, DevOps & security",
-        ],
-      },
-      {
-        id: "ai",
-        title: "AI-automatisering",
-        description:
-          "AI-agents en workflows die repetitief werk van je team overnemen — en 24/7 blijven draaien.",
-        bullets: [
-          "Content- & artikelgeneratie",
-          "Geautomatiseerde publicatiepipelines",
-          "AI-beeldgeneratie",
-          "Documentverwerking & assistenten",
-        ],
-      },
-      {
-        id: "brand",
-        title: "Merk & groei",
-        description:
-          "Merkidentiteit, UI/UX en marketingstrategie die je bedrijf er net zo sterk laten uitzien als het werkt.",
-        bullets: [
-          "Merkidentiteit & visuele systemen",
-          "UI/UX & design systems",
-          "Social media & betaalde ads",
-          "Marketing- & groeistrategie",
-        ],
-      },
-    ],
-  },
   work: {
+    webFeatured: [tNl.brushPastWeb],
     eyebrow: "Geselecteerd werk",
     title: "Producten waar we trots op zijn.",
     subtitle:
@@ -103,6 +51,7 @@ export const nl: Dictionary = {
     visitSite: "Bezoek website",
     viewCode: "Bekijk op GitHub",
     featured: [
+      tNl.fie,
       {
         id: "12punto",
         name: "12punto",
@@ -214,6 +163,9 @@ export const nl: Dictionary = {
     moreTitle: "Meer projecten",
     moreSubtitle: "Websites, shops en merken die we hebben gelanceerd voor groeiende bedrijven.",
     more: [
+      tNl.culte,
+      tNl.avtoplatformi,
+      tNl.havi,
       {
         name: "Paperok",
         url: SITE_URLS.paperok,
@@ -389,7 +341,7 @@ export const nl: Dictionary = {
     items: [
       {
         q: "Wat kost een project?",
-        a: "Dat hangt af van de scope. Een professionele bedrijfswebsite start typisch rond €500, webshops vanaf €1.200, en maatwerksoftware of AI-automatisering wordt geprijsd na een kort discovery-gesprek. Je krijgt altijd een vast voorstel voordat we starten.",
+        a: tNl.faqPrice,
       },
       {
         q: "Hoe lang duurt het?",

@@ -1,12 +1,15 @@
+import * as tEs from "./tracks/es";
 import { LOGOS, PHOTOS, SITE_URLS } from "./assets";
 import type { Dictionary } from "./types";
 
 export const es: Dictionary = {
   locale: "es",
+  choose: tEs.choose,
+  tracks: tEs.tracks,
   meta: {
-    title: "Avoex — Sitios web, software a medida y automatizaciones con IA",
+    title: "Sitios web, software a medida y automatización con IA | Avoex",
     description:
-      "Avoex es un estudio de software senior fundado en 2024. Diseñamos y construimos sitios web de alto rendimiento, e-commerce, software a medida y automatizaciones con IA para empresas en el Reino Unido, Países Bajos, Turquía y Bulgaria.",
+      "Avoex crea sitios web rápidos, tiendas online, software a medida y automatizaciones con IA para empresas en Europa y Turquía. Equipo senior.",
     ogLocale: "es_ES",
   },
   nav: {
@@ -39,63 +42,8 @@ export const es: Dictionary = {
     ],
   },
   clients: { label: "Equipos de toda Europa confían en nosotros" },
-  services: {
-    eyebrow: "Qué hacemos",
-    title: "Todo lo que tu negocio necesita para ganar online.",
-    subtitle:
-      "Un solo equipo, desde el primer boceto hasta producción y más allá. Sin intermediarios ni agencias detrás de la agencia.",
-    items: [
-      {
-        id: "web",
-        title: "Sitios web y e-commerce",
-        description:
-          "Sitios web rápidos y listos para SEO, tiendas online y plataformas de reservas diseñados para convertir visitantes en clientes.",
-        bullets: [
-          "Diseño a medida — sin plantillas genéricas",
-          "Tiendas online, pagos e inventario",
-          "Sistemas de reservas y menús digitales",
-          "SEO, analítica y Core Web Vitals",
-        ],
-      },
-      {
-        id: "software",
-        title: "Software a medida",
-        description:
-          "Plataformas internas, dashboards, CRM y productos SaaS diseñados para datos reales y crecimiento real.",
-        bullets: [
-          "Sistemas de gestión y CRM",
-          "Dashboards, reporting y control de datos",
-          "APIs e integraciones con terceros",
-          "Arquitectura cloud, DevOps y seguridad",
-        ],
-      },
-      {
-        id: "ai",
-        title: "Automatizaciones con IA",
-        description:
-          "Agentes de IA y flujos de trabajo que quitan el trabajo repetitivo a tu equipo — y siguen funcionando 24/7.",
-        bullets: [
-          "Generación de contenido y artículos",
-          "Pipelines de publicación automática",
-          "Generación de imágenes con IA",
-          "Procesamiento de documentos y asistentes",
-        ],
-      },
-      {
-        id: "brand",
-        title: "Marca y crecimiento",
-        description:
-          "Identidad de marca, UI/UX y estrategia de marketing que hacen que tu negocio se vea tan bien como funciona.",
-        bullets: [
-          "Identidad de marca y sistemas visuales",
-          "UI/UX y design systems",
-          "Redes sociales y anuncios de pago",
-          "Estrategia de marketing y crecimiento",
-        ],
-      },
-    ],
-  },
   work: {
+    webFeatured: [tEs.brushPastWeb],
     eyebrow: "Trabajo seleccionado",
     title: "Productos de los que estamos orgullosos.",
     subtitle:
@@ -103,6 +51,7 @@ export const es: Dictionary = {
     visitSite: "Visitar sitio web",
     viewCode: "Ver en GitHub",
     featured: [
+      tEs.fie,
       {
         id: "12punto",
         name: "12punto",
@@ -214,6 +163,9 @@ export const es: Dictionary = {
     moreTitle: "Más proyectos",
     moreSubtitle: "Sitios web, tiendas y marcas que hemos lanzado para negocios en crecimiento.",
     more: [
+      tEs.culte,
+      tEs.avtoplatformi,
+      tEs.havi,
       {
         name: "Paperok",
         url: SITE_URLS.paperok,
@@ -389,7 +341,7 @@ export const es: Dictionary = {
     items: [
       {
         q: "¿Cuánto cuesta un proyecto?",
-        a: "Depende del alcance. Un sitio web profesional de negocio suele empezar alrededor de €500, las tiendas online desde €1.200, y el software a medida o las automatizaciones con IA se presupuestan tras una breve llamada de discovery. Siempre recibes una propuesta fija antes de empezar.",
+        a: tEs.faqPrice,
       },
       {
         q: "¿Cuánto tiempo tarda?",

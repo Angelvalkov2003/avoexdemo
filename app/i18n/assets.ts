@@ -20,6 +20,10 @@ export const SITE_URLS = {
   greenYard: "https://bg-green-yard.vercel.app/en",
   riolit: "https://www.riolit.bg/",
   pureSpace: "https://purespace.website/",
+  fie: "https://fie-academy-deploy.vercel.app/en",
+  culte: "https://culte.eu/",
+  avtoplatformi: "https://avtoplatformi.bg/",
+  havi: "https://havi24ltd.com/",
 };
 
 export const LOGOS: Record<string, ProjectLogo> = {
@@ -28,6 +32,7 @@ export const LOGOS: Record<string, ProjectLogo> = {
   punto: { src: "/logos/12punto-trimmed.png", background: "#272727", width: 400, height: 112 },
   tdr: { src: "/logos/tdr-trimmed.png", background: "#ffffff", width: 325, height: 300 },
   axiom: { src: "/logos/axiom-trimmed.png", background: "#ffffff", width: 186, height: 152 },
+  fie: { src: "/logos/fie-academy.png", background: "#13233f", width: 520, height: 151 },
 };
 
 export const PHOTOS = {

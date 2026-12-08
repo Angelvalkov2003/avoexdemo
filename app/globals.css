@@ -23,6 +23,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
@@ -72,8 +73,25 @@ body {
   }
 }
 
-.animate-float-slow {
-  animation: float-slow 12s ease-in-out infinite;
+/* Huge blurred layers animated forever are costly on phones (iOS Safari can
+   leave blank tiles while scrolling), so the float only runs on larger screens. */
+@media (min-width: 768px) {
+  .animate-float-slow {
+    animation: float-slow 12s ease-in-out infinite;
+  }
+}
+
+/* Scroll reveal (see Reveal.tsx). Content is visible by default; JS hides only
+   blocks below the fold and shows them when they enter the viewport. */
+[data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -104,5 +122,80 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up {
     animation: none;
+  }
+}
+
+/* ---------- Chooser (home first screen) ---------- */
+
+.chooser-question {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chooser-side .web-visual,
+.chooser-side .software-visual {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.chooser-side--software .software-visual {
+  animation-delay: 0.3s;
+}
+
+.web-visual-ad,
+.web-visual-card,
+.web-visual-hero,
+.software-visual-core {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.software-visual-core {
+  transform-origin: 220px 110px;
+  transform-box: view-box;
+}
+
+.web-visual-ad--a {
+  transform: rotate(3deg);
+}
+
+.web-visual-ad--b {
+  transform: rotate(-4deg);
+}
+
+.chooser-side--web:hover .web-visual-ad--a,
+.chooser-side--web:focus-visible .web-visual-ad--a {
+  transform: translate(10px, -12px) rotate(6deg);
+}
+
+.chooser-side--web:hover .web-visual-ad--b,
+.chooser-side--web:focus-visible .web-visual-ad--b {
+  transform: translate(-10px, 10px) rotate(-7deg);
+}
+
+.chooser-side--web:hover .web-visual-card,
+.chooser-side--web:focus-visible .web-visual-card {
+  transform: translateY(-4px);
+}
+
+.chooser-side--software:hover .software-visual-flow,
+.chooser-side--software:focus-visible .software-visual-flow {
+  animation: flow-dash 0.9s linear infinite;
+}
+
+.chooser-side--software:hover .software-visual-core,
+.chooser-side--software:focus-visible .software-visual-core {
+  transform: scale(1.08);
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chooser-question,
+  .chooser-side .web-visual,
+  .chooser-side .software-visual,
+  .software-visual-flow {
+    animation: none !important;
   }
 }

@@ -1,31 +1,30 @@
 import type { Dictionary } from "../i18n/dictionaries";
+import Chooser from "./Chooser";
+import ClientsStrip from "./ClientsStrip";
 import Contact from "./Contact";
 import FAQ from "./FAQ";
 import Footer from "./Footer";
-import Hero from "./Hero";
 import Navigation from "./Navigation";
 import Process from "./Process";
-import Services from "./Services";
 import Team from "./Team";
 import Why from "./Why";
-import Work, { MoreProjects } from "./Work";
+import { JsonLd } from "./seo";
 
 export default function HomePage({ t }: { t: Dictionary }) {
   return (
     <>
-      <Navigation nav={t.nav} locale={t.locale} />
+      <Navigation t={t} page="home" />
       <main>
-        <Hero t={t} />
-        <Services t={t} />
+        <Chooser t={t} />
+        <ClientsStrip t={t} />
         <Why t={t} />
-        <Work t={t} />
-        <MoreProjects t={t} />
         <Team t={t} />
         <Process t={t} />
         <FAQ faq={t.faq} />
         <Contact t={t} />
       </main>
-      <Footer t={t} />
+      <Footer t={t} page="home" />
+      <JsonLd t={t} page="home" />
     </>
   );
 }

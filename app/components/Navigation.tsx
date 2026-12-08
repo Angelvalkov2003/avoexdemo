@@ -2,22 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import type { Dictionary, Locale } from "../i18n/dictionaries";
-import { LOCALES, LOCALE_META, localePath } from "../i18n/dictionaries";
+import type { Dictionary, Page } from "../i18n/dictionaries";
+import { LOCALES, LOCALE_META, pagePath } from "../i18n/dictionaries";
 import { LogoMark } from "./icons";
 
-export default function Navigation({
-  nav,
-  locale,
-}: {
-  nav: Dictionary["nav"];
-  locale: Locale;
-}) {
+export default function Navigation({ t, page }: { t: Dictionary; page: Page }) {
+  const { nav, locale } = t;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
-  const home = localePath(locale);
+  const home = pagePath(locale, "home");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -27,7 +22,16 @@ export default function Navigation({
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    const closeOnDesktop = () => {
+      if (window.innerWidth >= 1024) setOpen(false);
+    };
+    window.addEventListener("resize", closeOnDesktop);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("resize", closeOnDesktop);
+    };
   }, [open]);
 
   useEffect(() => {
@@ -48,20 +52,29 @@ export default function Navigation({
     };
   }, [langOpen]);
 
-  const links = [
-    { href: "#services", label: nav.services },
-    { href: "#work", label: nav.work },
-    { href: "#team", label: nav.team },
-    { href: "#process", label: nav.process },
-    { href: "#faq", label: nav.faq },
-  ];
+  const links =
+    page === "home"
+      ? [
+          { href: pagePath(locale, "websites"), label: t.tracks.web.label },
+          { href: pagePath(locale, "software"), label: t.tracks.software.label },
+          { href: "#team", label: nav.team },
+          { href: "#process", label: nav.process },
+          { href: "#faq", label: nav.faq },
+        ]
+      : [
+          { href: "#offer", label: t.tracks[page === "websites" ? "web" : "software"].offer.nav },
+          { href: "#work", label: nav.work },
+          page === "websites"
+            ? { href: pagePath(locale, "software"), label: t.tracks.software.label }
+            : { href: pagePath(locale, "websites"), label: t.tracks.web.label },
+          { href: "#process", label: nav.process },
+          { href: "#faq", label: nav.faq },
+        ];
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open
-          ? "bg-ink/85 backdrop-blur-xl border-b border-white/10"
-          : "bg-transparent border-b border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled || open ? "border-white/10 bg-ink/90 backdrop-blur-xl" : "border-white/5 bg-ink"
       }`}
     >
       <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -106,7 +119,7 @@ export default function Navigation({
                   return (
                     <Link
                       key={code}
-                      href={meta.path}
+                      href={pagePath(code, page)}
                       hrefLang={code}
                       role="option"
                       aria-selected={active}
@@ -150,8 +163,9 @@ export default function Navigation({
       </nav>
 
       <div
+        inert={!open}
         className={`overflow-hidden transition-[max-height] duration-300 lg:hidden ${
-          open ? "max-h-[calc(100vh-4.5rem)]" : "max-h-0"
+          open ? "max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain" : "max-h-0"
         }`}
       >
         <div className="flex flex-col gap-1 px-4 pb-8 pt-2 sm:px-6">
@@ -172,7 +186,7 @@ export default function Navigation({
               return (
                 <Link
                   key={code}
-                  href={meta.path}
+                  href={pagePath(code, page)}
                   hrefLang={code}
                   onClick={() => setOpen(false)}
                   className={`rounded-full border px-3 py-1.5 text-xs font-semibold tracking-wider transition-colors ${

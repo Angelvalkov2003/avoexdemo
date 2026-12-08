@@ -6,7 +6,7 @@ export const metadata = buildMetadata(bg);
 
 export default function BulgarianLayout({ children }: { children: React.ReactNode }) {
   return (
-    <RootShell locale="bg" t={bg}>
+    <RootShell locale="bg">
       {children}
     </RootShell>
   );

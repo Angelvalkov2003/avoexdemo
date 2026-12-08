@@ -1,21 +1,26 @@
 export type { Locale } from "./locales";
-export { LOCALES, LOCALE_META, localePath, alternateLanguages } from "./locales";
+export { LOCALES, PAGES, LOCALE_META, localePath, pagePath, alternateLanguages } from "./locales";
+export type { Page } from "./locales";
 export type { ProjectLogo } from "./assets";
 export { SITE_URLS, LOGOS, PHOTOS } from "./assets";
-export type { Dictionary, FeaturedProject, ServiceId } from "./types";
+export type { Dictionary, FeaturedProject, MoreProject, Track, TrackId } from "./types";
 import type { Locale } from "./locales";
 import { SITE_URLS, LOGOS, PHOTOS } from "./assets";
 import type { Dictionary } from "./types";
+import * as tEn from "./tracks/en";
+import * as tBg from "./tracks/bg";
 import { nl } from "./nl";
 import { de } from "./de";
 import { es } from "./es";
 
 export const en: Dictionary = {
   locale: "en",
+  choose: tEn.choose,
+  tracks: tEn.tracks,
   meta: {
-    title: "Avoex — Websites, Custom Software & AI Automations",
+    title: "Websites, Custom Software & AI Automations | Avoex",
     description:
-      "Avoex is a senior software studio founded in 2024. We design and build high-performing websites, e-commerce, custom software and AI automations for businesses in the UK, the Netherlands, Turkey and Bulgaria.",
+      "Avoex is a software studio building fast websites, online stores, custom software and AI automations for businesses in the UK, Netherlands, Turkey and Bulgaria.",
     ogLocale: "en_US",
   },
   nav: {
@@ -48,63 +53,8 @@ export const en: Dictionary = {
     ],
   },
   clients: { label: "Trusted by teams across Europe" },
-  services: {
-    eyebrow: "What we do",
-    title: "Everything your business needs to win online.",
-    subtitle:
-      "One team, from the first sketch to production and beyond. No hand-offs, no agencies behind the agency.",
-    items: [
-      {
-        id: "web",
-        title: "Websites & E-commerce",
-        description:
-          "Fast, SEO-ready websites, online stores and booking platforms designed to turn visitors into paying clients.",
-        bullets: [
-          "Custom design — no generic templates",
-          "Online stores, payments & inventory",
-          "Booking systems & digital menus",
-          "SEO, analytics & Core Web Vitals",
-        ],
-      },
-      {
-        id: "software",
-        title: "Custom Software",
-        description:
-          "Internal platforms, dashboards, CRMs and SaaS products engineered to handle real data and real growth.",
-        bullets: [
-          "Management systems & CRMs",
-          "Dashboards, reporting & data control",
-          "APIs & third-party integrations",
-          "Cloud architecture, DevOps & security",
-        ],
-      },
-      {
-        id: "ai",
-        title: "AI Automations",
-        description:
-          "AI agents and workflows that take repetitive work off your team's plate — and keep running 24/7.",
-        bullets: [
-          "Content & article generation",
-          "Automated publishing pipelines",
-          "AI image generation",
-          "Document processing & assistants",
-        ],
-      },
-      {
-        id: "brand",
-        title: "Brand & Growth",
-        description:
-          "Brand identity, UI/UX and marketing strategy that make your business look as good as it works.",
-        bullets: [
-          "Brand identity & visual systems",
-          "UI/UX & design systems",
-          "Social media & paid ads",
-          "Marketing & growth strategy",
-        ],
-      },
-    ],
-  },
   work: {
+    webFeatured: [tEn.brushPastWeb],
     eyebrow: "Selected work",
     title: "Products we're proud of.",
     subtitle:
@@ -112,6 +62,7 @@ export const en: Dictionary = {
     visitSite: "Visit website",
     viewCode: "View on GitHub",
     featured: [
+      tEn.fie,
       {
         id: "12punto",
         name: "12punto",
@@ -223,6 +174,9 @@ export const en: Dictionary = {
     moreTitle: "More projects",
     moreSubtitle: "Websites, stores and brands we've launched for growing businesses.",
     more: [
+      tEn.culte,
+      tEn.avtoplatformi,
+      tEn.havi,
       {
         name: "Paperok",
         url: SITE_URLS.paperok,
@@ -399,7 +353,7 @@ export const en: Dictionary = {
     items: [
       {
         q: "How much does a project cost?",
-        a: "It depends on scope. A professional business website typically starts around €500, online stores from €1,200, and custom software or AI automations are priced after a short discovery call. You always get a fixed proposal before we start.",
+        a: tEn.faqPrice,
       },
       {
         q: "How long does it take?",
@@ -464,10 +418,12 @@ export const en: Dictionary = {
 
 export const bg: Dictionary = {
   locale: "bg",
+  choose: tBg.choose,
+  tracks: tBg.tracks,
   meta: {
-    title: "Avoex — Уебсайтове, софтуер по поръчка и AI автоматизации",
+    title: "Изработка на уебсайтове, софтуер и AI автоматизации | Avoex",
     description:
-      "Avoex е софтуерно студио, основано през 2024 г. Създаваме бързи уебсайтове, онлайн магазини, софтуер по поръчка и AI автоматизации за бизнеси във Великобритания, Нидерландия, Турция и България.",
+      "Изработка на уебсайтове, онлайн магазини, софтуер по поръчка и AI автоматизации. Avoex е софтуерно студио от София за бизнеси в България и Европа.",
     ogLocale: "bg_BG",
   },
   nav: {
@@ -500,63 +456,8 @@ export const bg: Dictionary = {
     ],
   },
   clients: { label: "Доверяват ни се екипи от цяла Европа" },
-  services: {
-    eyebrow: "Какво правим",
-    title: "Всичко, от което бизнесът ви има нужда онлайн.",
-    subtitle:
-      "Един екип — от първата скица до продукцията и след нея. Без посредници и без подизпълнители.",
-    items: [
-      {
-        id: "web",
-        title: "Уебсайтове и онлайн магазини",
-        description:
-          "Бързи, SEO оптимизирани сайтове, онлайн магазини и системи за резервации, които превръщат посетителите в клиенти.",
-        bullets: [
-          "Уникален дизайн — без шаблони",
-          "Онлайн магазини, плащания и наличности",
-          "Резервации и дигитални менюта",
-          "SEO, анализи и скорост на зареждане",
-        ],
-      },
-      {
-        id: "software",
-        title: "Софтуер по поръчка",
-        description:
-          "Вътрешни платформи, табла, CRM системи и SaaS продукти, създадени за реални данни и реален растеж.",
-        bullets: [
-          "Системи за управление и CRM",
-          "Табла, отчети и контрол на данните",
-          "API и интеграции с външни системи",
-          "Облачна архитектура, DevOps и сигурност",
-        ],
-      },
-      {
-        id: "ai",
-        title: "AI автоматизации",
-        description:
-          "AI агенти и процеси, които поемат повтарящата се работа на екипа ви и работят 24/7.",
-        bullets: [
-          "Генериране на съдържание и статии",
-          "Автоматично публикуване",
-          "Генериране на изображения с AI",
-          "Обработка на документи и асистенти",
-        ],
-      },
-      {
-        id: "brand",
-        title: "Бранд и растеж",
-        description:
-          "Бранд идентичност, UI/UX и маркетинг стратегия, с които бизнесът ви изглежда толкова добре, колкото работи.",
-        bullets: [
-          "Бранд идентичност и визуална система",
-          "UI/UX и дизайн системи",
-          "Социални мрежи и платена реклама",
-          "Маркетинг и стратегия за растеж",
-        ],
-      },
-    ],
-  },
   work: {
+    webFeatured: [tBg.brushPastWeb],
     eyebrow: "Избрани проекти",
     title: "Продукти, с които се гордеем.",
     subtitle:
@@ -564,6 +465,7 @@ export const bg: Dictionary = {
     visitSite: "Към сайта",
     viewCode: "Вижте в GitHub",
     featured: [
+      tBg.fie,
       {
         id: "12punto",
         name: "12punto",
@@ -675,6 +577,9 @@ export const bg: Dictionary = {
     moreTitle: "Още проекти",
     moreSubtitle: "Сайтове, магазини и брандове, които сме създали за развиващи се бизнеси.",
     more: [
+      tBg.culte,
+      tBg.avtoplatformi,
+      tBg.havi,
       {
         name: "Paperok",
         url: SITE_URLS.paperok,
@@ -850,7 +755,7 @@ export const bg: Dictionary = {
     items: [
       {
         q: "Колко струва един проект?",
-        a: "Зависи от обхвата. Професионален бизнес сайт обикновено започва от около 500 €, онлайн магазин — от 1 200 €, а софтуерът по поръчка и AI автоматизациите се оценяват след кратък разговор. Винаги получавате фиксирана оферта преди старта.",
+        a: tBg.faqPrice,
       },
       {
         q: "Колко време отнема?",

@@ -1,12 +1,15 @@
+import * as tDe from "./tracks/de";
 import { LOGOS, PHOTOS, SITE_URLS } from "./assets";
 import type { Dictionary } from "./types";
 
 export const de: Dictionary = {
   locale: "de",
+  choose: tDe.choose,
+  tracks: tDe.tracks,
   meta: {
-    title: "Avoex — Websites, Individualsoftware & KI-Automatisierung",
+    title: "Websites, Individualsoftware & KI-Automatisierung | Avoex",
     description:
-      "Avoex ist ein Senior-Softwarestudio, gegründet 2024. Wir gestalten und entwickeln leistungsstarke Websites, E-Commerce, Individualsoftware und KI-Automatisierungen für Unternehmen in Großbritannien, den Niederlanden, der Türkei und Bulgarien.",
+      "Avoex entwickelt schnelle Websites, Onlineshops, Individualsoftware und KI-Automatisierungen für Unternehmen in Europa und der Türkei. Senior-Team.",
     ogLocale: "de_DE",
   },
   nav: {
@@ -39,63 +42,8 @@ export const de: Dictionary = {
     ],
   },
   clients: { label: "Vertraut von Teams in ganz Europa" },
-  services: {
-    eyebrow: "Was wir tun",
-    title: "Alles, was Ihr Unternehmen online braucht, um zu gewinnen.",
-    subtitle:
-      "Ein Team — vom ersten Entwurf bis zur Produktion und darüber hinaus. Keine Übergaben, keine Agenturen hinter der Agentur.",
-    items: [
-      {
-        id: "web",
-        title: "Websites & E-Commerce",
-        description:
-          "Schnelle, SEO-fertige Websites, Onlineshops und Buchungsplattformen, die Besucher in zahlende Kunden verwandeln.",
-        bullets: [
-          "Individuelles Design — keine Standard-Templates",
-          "Onlineshops, Zahlungen & Lagerverwaltung",
-          "Buchungssysteme & digitale Speisekarten",
-          "SEO, Analytics & Core Web Vitals",
-        ],
-      },
-      {
-        id: "software",
-        title: "Individualsoftware",
-        description:
-          "Interne Plattformen, Dashboards, CRMs und SaaS-Produkte — gebaut für echte Daten und echtes Wachstum.",
-        bullets: [
-          "Managementsysteme & CRMs",
-          "Dashboards, Reporting & Datenkontrolle",
-          "APIs & Drittanbieter-Integrationen",
-          "Cloud-Architektur, DevOps & Security",
-        ],
-      },
-      {
-        id: "ai",
-        title: "KI-Automatisierung",
-        description:
-          "KI-Agenten und Workflows, die repetitive Arbeit von Ihrem Team übernehmen — und rund um die Uhr laufen.",
-        bullets: [
-          "Content- & Artikelgenerierung",
-          "Automatisierte Publishing-Pipelines",
-          "KI-Bildgenerierung",
-          "Dokumentverarbeitung & Assistenten",
-        ],
-      },
-      {
-        id: "brand",
-        title: "Marke & Wachstum",
-        description:
-          "Markenidentität, UI/UX und Marketingstrategie, die Ihr Unternehmen so stark aussehen lassen, wie es arbeitet.",
-        bullets: [
-          "Markenidentität & visuelle Systeme",
-          "UI/UX & Design Systems",
-          "Social Media & Paid Ads",
-          "Marketing- & Wachstumsstrategie",
-        ],
-      },
-    ],
-  },
   work: {
+    webFeatured: [tDe.brushPastWeb],
     eyebrow: "Ausgewählte Projekte",
     title: "Produkte, auf die wir stolz sind.",
     subtitle:
@@ -103,6 +51,7 @@ export const de: Dictionary = {
     visitSite: "Website besuchen",
     viewCode: "Auf GitHub ansehen",
     featured: [
+      tDe.fie,
       {
         id: "12punto",
         name: "12punto",
@@ -214,6 +163,9 @@ export const de: Dictionary = {
     moreTitle: "Weitere Projekte",
     moreSubtitle: "Websites, Shops und Marken, die wir für wachsende Unternehmen gestartet haben.",
     more: [
+      tDe.culte,
+      tDe.avtoplatformi,
+      tDe.havi,
       {
         name: "Paperok",
         url: SITE_URLS.paperok,
@@ -389,7 +341,7 @@ export const de: Dictionary = {
     items: [
       {
         q: "Was kostet ein Projekt?",
-        a: "Das hängt vom Scope ab. Eine professionelle Business-Website startet typischerweise bei etwa €500, Onlineshops ab €1.200, und Individualsoftware oder KI-Automatisierung wird nach einem kurzen Discovery-Call kalkuliert. Sie erhalten immer ein festes Angebot, bevor wir starten.",
+        a: tDe.faqPrice,
       },
       {
         q: "Wie lange dauert es?",

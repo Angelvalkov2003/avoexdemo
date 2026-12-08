@@ -1,7 +1,55 @@
 import type { ProjectLogo } from "./assets";
 import type { Locale } from "./locales";
 
-export type ServiceId = "web" | "software" | "ai" | "brand";
+export type TrackId = "web" | "software";
+
+export interface MoreProject {
+  name: string;
+  url: string;
+  category: string;
+  description: string;
+}
+
+export interface ChoiceSide {
+  title: string;
+  description: string;
+  /** Short line under the title, e.g. the starting price. */
+  price: string;
+  cta: string;
+  points: string[];
+}
+
+export interface ChooseSection {
+  /** Page h1: what Avoex does, in one line (good for SEO). */
+  heading: string;
+  question: string;
+  web: ChoiceSide;
+  software: ChoiceSide;
+}
+
+export interface Track {
+  /** Short name for menus and the track switch, e.g. "Websites". */
+  label: string;
+  meta: { title: string; description: string };
+  hero: {
+    title: string;
+    subtitle: string;
+    priceLabel: string;
+    price: string;
+    priceNote: string;
+    primary: string;
+    secondary: string;
+  };
+  offer: {
+    nav: string;
+    title: string;
+    subtitle: string;
+    items: { title: string; description: string; bullets: string[] }[];
+  };
+  work: { title: string; subtitle: string };
+  /** Contact form service value to preselect on this track. */
+  contactService: string;
+}
 
 export interface FeaturedProject {
   id: string;
@@ -46,12 +94,8 @@ export interface Dictionary {
     stats: { value: string; label: string }[];
   };
   clients: { label: string };
-  services: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    items: { id: ServiceId; title: string; description: string; bullets: string[] }[];
-  };
+  choose: ChooseSection;
+  tracks: { web: Track; software: Track };
   work: {
     eyebrow: string;
     title: string;
@@ -59,9 +103,10 @@ export interface Dictionary {
     visitSite: string;
     viewCode: string;
     featured: FeaturedProject[];
+    webFeatured: FeaturedProject[];
     moreTitle: string;
     moreSubtitle: string;
-    more: { name: string; url: string; category: string; description: string }[];
+    more: MoreProject[];
   };
   why: {
     eyebrow: string;

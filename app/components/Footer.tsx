@@ -1,14 +1,15 @@
 import Link from "next/link";
-import type { Dictionary } from "../i18n/dictionaries";
-import { LOCALES, LOCALE_META } from "../i18n/dictionaries";
+import type { Dictionary, Page } from "../i18n/dictionaries";
+import { LOCALES, LOCALE_META, pagePath } from "../i18n/dictionaries";
 import { CONTACT } from "./contactLinks";
 import { Facebook, LinkedIn, LogoMark, Mail, WhatsApp } from "./icons";
 
-export default function Footer({ t }: { t: Dictionary }) {
+export default function Footer({ t, page }: { t: Dictionary; page: Page }) {
+  const home = pagePath(t.locale, "home");
   const links = [
-    { href: "#services", label: t.nav.services },
-    { href: "#work", label: t.nav.work },
-    { href: "#team", label: t.nav.team },
+    { href: pagePath(t.locale, "websites"), label: t.tracks.web.label },
+    { href: pagePath(t.locale, "software"), label: t.tracks.software.label },
+    { href: page === "home" ? "#team" : `${home}#team`, label: t.nav.team },
     { href: "#process", label: t.nav.process },
     { href: "#faq", label: t.nav.faq },
     { href: "#contact", label: t.contact.eyebrow },
@@ -65,7 +66,7 @@ export default function Footer({ t }: { t: Dictionary }) {
                     <span key={code} className="inline-flex items-center gap-2">
                       {index > 0 && <span className="text-white/25">/</span>}
                       <Link
-                        href={meta.path}
+                        href={pagePath(code, page)}
                         hrefLang={code}
                         className={t.locale === code ? "font-semibold text-white" : "hover:text-white"}
                       >

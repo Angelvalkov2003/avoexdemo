@@ -9,10 +9,9 @@ export default function Why({ t }: { t: Dictionary }) {
         <SectionHeading eyebrow={t.why.eyebrow} title={t.why.title} />
         <Reveal>
           <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
-            {t.why.items.map((w, i) => (
+            {t.why.items.map((w) => (
               <div key={w.title} className="bg-white p-7">
-                <span className="font-display text-sm text-peri-strong">0{i + 1}</span>
-                <h3 className="mt-3 text-lg font-semibold text-ink">{w.title}</h3>
+                <h3 className="text-lg font-semibold text-ink">{w.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink/60">{w.description}</p>
               </div>
             ))}
