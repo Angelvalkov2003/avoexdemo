@@ -25,7 +25,7 @@ export default function Work({
         <div className="mt-16 space-y-6">
           {projects.map((p, i) => (
             <Reveal key={p.id}>
-              <article className="group grid gap-8 rounded-[28px] border border-white/10 bg-white/[0.03] p-5 sm:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:p-10">
+              <article className="hover-sheen group grid gap-8 rounded-[28px] border border-white/10 bg-white/[0.03] p-5 sm:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:p-10">
                 <div
                   className={`relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl ring-1 ring-white/10 lg:aspect-[4/3] lg:self-start ${
                     i % 2 ? "lg:order-2" : ""
@@ -39,7 +39,7 @@ export default function Work({
                     height={p.logo.height}
                     unoptimized
                     style={{ width: Math.round((Math.min(112, p.logo.height) * p.logo.width) / p.logo.height) }}
-                    className="h-auto max-w-[65%] object-contain transition-transform duration-700 group-hover:scale-105"
+                    className="h-auto max-w-[65%] object-contain transition-transform duration-700 group-hover:-rotate-2 group-hover:scale-110"
                   />
                 </div>
 
@@ -114,7 +114,7 @@ export function MoreProjects({ t }: { t: Dictionary }) {
                 href={p.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[0_20px_50px_-30px_rgba(10,13,28,0.5)]"
+                className="hover-sheen hover-sheen--light group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[0_20px_50px_-30px_rgba(10,13,28,0.5)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-xs font-medium uppercase tracking-wider text-peri-strong">{p.category}</span>

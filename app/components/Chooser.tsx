@@ -1,36 +1,42 @@
 import type { Dictionary } from "../i18n/dictionaries";
 import { pagePath } from "../i18n/locales";
 import { ArrowRight, Check } from "./icons";
+import { PointerGlow } from "./motion";
+import PriceBadge, { splitPrice } from "./PriceBadge";
+import SplitWords from "./SplitWords";
 
 /** The first screen: two halves, pick a track. */
 export default function Chooser({ t }: { t: Dictionary }) {
   const { choose } = t;
+  const web = splitPrice(choose.web.price);
+  const software = t.tracks.software.hero;
 
   return (
     <section id="choose" aria-labelledby="choose-question" className="relative bg-ink pt-18">
       {/* The question sits on the seam; difference blending keeps it readable on both halves. */}
-      <div className="pointer-events-none absolute inset-x-0 top-18 z-10 px-4 pt-8 text-center text-white mix-blend-difference sm:pt-10 md:pt-12">
-        <h1 className="mx-auto max-w-xl text-sm font-medium leading-snug opacity-70 sm:text-base">{choose.heading}</h1>
+      <div className="pointer-events-none absolute inset-x-0 top-18 z-10 px-4 pt-7 text-center text-white mix-blend-difference sm:pt-10 md:pt-12">
+        <h1 className="chooser-heading mx-auto max-w-xl text-[0.8rem] font-medium leading-snug opacity-70 sm:text-base">{choose.heading}</h1>
         <p
           id="choose-question"
-          className="chooser-question mt-2 font-display text-[clamp(2.1rem,6.4vw,4.75rem)] font-medium leading-[0.98] tracking-[-0.03em]"
+          className="mt-2 font-display text-[clamp(1.9rem,6.4vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.03em] text-balance"
         >
-          {choose.question}
+          <SplitWords text={choose.question} delay={0.35} step={0.09} />
         </p>
       </div>
 
-      <div className="flex min-h-[calc(100svh-4.5rem)] flex-col md:flex-row">
+      <div className="flex min-h-[calc(100svh-4.5rem)] flex-row">
         <ChoiceSide
           href={pagePath(t.locale, "websites")}
           side={choose.web}
           tone="light"
-          first
+          badge={<PriceBadge lead={web.lead} amount={web.amount} />}
           visual={<WebVisual />}
         />
         <ChoiceSide
           href={pagePath(t.locale, "software")}
           side={choose.software}
           tone="dark"
+          badge={<PriceBadge lead={software.priceLabel} amount={software.price} tone="calm" />}
           visual={<SoftwareVisual />}
         />
       </div>
@@ -42,10 +48,10 @@ function ChoiceSide({
   href,
   side,
   tone,
+  badge,
   visual,
-  first = false,
 }: {
-  first?: boolean;
+  badge: React.ReactNode;
   href: string;
   side: Dictionary["choose"]["web"];
   tone: "light" | "dark";
@@ -55,23 +61,19 @@ function ChoiceSide({
   return (
     <a
       href={href}
-      className={`chooser-side group relative flex flex-1 flex-col overflow-hidden px-6 pb-8 outline-none sm:pb-10 transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-10 md:pb-10 md:pt-44 md:hover:grow-[1.3] md:focus-visible:grow-[1.3] lg:px-14 ${
-        first ? "pt-40 sm:pt-52" : "pt-8 sm:pt-12"
-      } ${light ? "chooser-side--web bg-paper text-ink" : "chooser-side--software bg-ink text-white"}`}
+      className={`chooser-side group relative flex min-w-0 flex-1 flex-col overflow-hidden px-3.5 pb-7 pt-44 outline-none transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8 sm:pb-10 sm:pt-52 md:pt-40 md:hover:grow-[1.3] md:focus-visible:grow-[1.3] lg:px-14 ${
+        light ? "chooser-side--web bg-paper text-ink" : "chooser-side--software bg-ink text-white"
+      }`}
     >
-      <div className="pointer-events-none hidden min-h-0 flex-1 items-center justify-center py-4 sm:flex" aria-hidden="true">
+      <PointerGlow className={light ? "pointer-glow--light" : "pointer-glow--dark"} />
+
+      <div className="chooser-visual pointer-events-none flex min-h-0 flex-1 items-center justify-center py-2 sm:py-4" aria-hidden="true">
         {visual}
       </div>
 
       <div className="relative mt-auto max-w-lg">
-        <p
-          className={`inline-flex rounded-full px-3 py-1 text-sm font-semibold ${
-            light ? "bg-ink text-white" : "bg-peri text-ink"
-          }`}
-        >
-          {side.price}
-        </p>
-        <h2 className="mt-3 font-display text-[1.6rem] sm:mt-4 font-medium leading-[1.08] tracking-tight text-balance sm:text-[2rem] xl:text-[2.25rem]">
+        {badge}
+        <h2 className="chooser-title mt-3 font-display text-[clamp(0.78rem,3.7vw,1rem)] font-medium leading-[1.15] tracking-tight [overflow-wrap:anywhere] sm:mt-5 sm:text-[1.6rem] sm:text-balance md:text-[1.75rem] xl:text-[2.25rem]">
           {side.title}
         </h2>
         <p className={`mt-3 hidden leading-relaxed text-pretty sm:block ${light ? "text-ink/65" : "text-white/60"}`}>
@@ -86,17 +88,17 @@ function ChoiceSide({
           ))}
         </ul>
         <span
-          className={`mt-5 inline-flex items-center gap-3 rounded-full sm:mt-6 py-2 pl-6 pr-2 font-semibold transition-colors ${
+          className={`chooser-cta mt-4 inline-flex items-center gap-3 rounded-full p-1.5 font-semibold transition-colors sm:mt-6 sm:py-2 sm:pl-6 sm:pr-2 ${
             light
-              ? "bg-ink text-white group-hover:bg-peri-strong"
+              ? "bg-ink text-white group-hover:bg-signal"
               : "bg-white text-ink group-hover:bg-peri"
           } group-focus-visible:ring-2 group-focus-visible:ring-peri group-focus-visible:ring-offset-2 ${
             light ? "group-focus-visible:ring-offset-paper" : "group-focus-visible:ring-offset-ink"
           }`}
         >
-          {side.cta}
+          <span className="sr-only sm:not-sr-only">{side.cta}</span>
           <span
-            className={`flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-1 ${
+            className={`chooser-cta-arrow flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-1 ${
               light ? "bg-white/15" : "bg-ink/10"
             }`}
           >
@@ -130,8 +132,8 @@ function WebVisual() {
           </div>
           <div className="web-visual-hero rounded-md bg-ink p-4">
             <span className="block h-3 w-3/4 rounded bg-white/90" />
-            <span className="mt-2 block h-3 w-1/2 rounded bg-peri" />
-            <span className="mt-4 block h-5 w-20 rounded-full bg-white" />
+            <span className="web-visual-type mt-2 block h-3 w-1/2 rounded bg-peri" />
+            <span className="web-visual-button mt-4 block h-5 w-20 rounded-full bg-signal" />
           </div>
           <div className="grid grid-cols-3 gap-2">
             {[0, 1, 2].map((i) => (
@@ -175,6 +177,7 @@ function SoftwareVisual() {
       </g>
 
       {/* AI step */}
+      <rect className="software-visual-pulse" x="190" y="80" width="60" height="60" rx="14" stroke="#93a2ff" strokeWidth="2" />
       <g className="software-visual-core">
         <rect x="190" y="80" width="60" height="60" rx="14" fill="#6b7bff" />
         <path d="M220 94l3.5 9.5 9.5 3.5-9.5 3.5-3.5 9.5-3.5-9.5-9.5-3.5 9.5-3.5z" fill="#0a0d1c" />

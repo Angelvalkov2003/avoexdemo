@@ -21,7 +21,7 @@ export default function SectionHeading({
           dark ? "text-peri" : "text-peri-strong"
         }`}
       >
-        <span className="h-px w-6 bg-current" />
+        <span className="eyebrow-rule h-px w-6 bg-current" />
         {eyebrow}
       </p>
       <h2

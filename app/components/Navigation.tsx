@@ -161,6 +161,7 @@ export default function Navigation({ t, page }: { t: Dictionary; page: Page }) {
           </button>
         </div>
       </nav>
+      <div className="scroll-progress" aria-hidden="true" />
 
       <div
         inert={!open}

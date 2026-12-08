@@ -1,4 +1,5 @@
 import type { Dictionary } from "../i18n/dictionaries";
+import { CountUp } from "./motion";
 
 const CLIENTS = [
   "12punto",
@@ -26,7 +27,9 @@ export default function ClientsStrip({ t }: { t: Dictionary }) {
         {t.hero.stats.map((s) => (
           <div key={s.label} className="border-white/10 py-8 odd:border-r lg:border-r lg:last:border-r-0 lg:px-8 lg:first:pl-0">
             <dt className="text-sm text-white/50">{s.label}</dt>
-            <dd className="mt-2 font-display text-3xl font-medium sm:text-4xl">{s.value}</dd>
+            <dd className="mt-2 font-display text-3xl font-medium tabular-nums sm:text-4xl">
+              <CountUp value={s.value} />
+            </dd>
           </div>
         ))}
       </dl>

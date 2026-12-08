@@ -5,6 +5,8 @@ import FAQ from "./FAQ";
 import Footer from "./Footer";
 import { ArrowRight, Check } from "./icons";
 import Navigation from "./Navigation";
+import PriceBadge from "./PriceBadge";
+import SplitWords from "./SplitWords";
 import Process from "./Process";
 import Reveal from "./Reveal";
 import Work, { MoreProjects } from "./Work";
@@ -53,19 +55,19 @@ function TrackHero({ t, track }: { t: Dictionary; track: TrackId }) {
       <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-28">
         <TrackSwitch t={t} current={track} light={light} />
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:items-end">
-          <div className="animate-fade-up">
+        <div className="mt-8 grid gap-10 sm:mt-12 sm:gap-12 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+          <div>
             <h1 className="font-display text-[clamp(2rem,5.6vw,3.9rem)] font-medium leading-[1.04] tracking-[-0.025em] text-balance">
-              {data.hero.title}
+              <SplitWords text={data.hero.title} delay={0.1} step={0.05} />
             </h1>
-            <p className={`mt-7 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl ${light ? "text-ink/65" : "text-white/65"}`}>
+            <p style={{ animationDelay: "0.45s" }} className={`animate-fade-up mt-7 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl ${light ? "text-ink/65" : "text-white/65"}`}>
               {data.hero.subtitle}
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div className="animate-fade-up mt-10 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.6s" }}>
               <a
                 href="#contact"
-                className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-semibold transition-colors ${
-                  light ? "bg-ink text-white hover:bg-peri-strong" : "bg-white text-ink hover:bg-peri"
+                className={`btn-glint group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-semibold transition-colors ${
+                  light ? "bg-ink text-white hover:bg-signal" : "bg-white text-ink hover:bg-peri"
                 }`}
               >
                 {data.hero.primary}
@@ -83,16 +85,18 @@ function TrackHero({ t, track }: { t: Dictionary; track: TrackId }) {
           </div>
 
           <div
-            className={`animate-fade-up rounded-lg border p-7 sm:p-9 ${
+            className={`price-card animate-fade-up order-first rounded-3xl border p-6 sm:p-9 lg:order-none ${
               light ? "border-ink/10 bg-white" : "border-white/10 bg-white/[0.04]"
             }`}
-            style={{ animationDelay: "0.12s" }}
+            style={{ animationDelay: "0.25s" }}
           >
-            <p className={`text-sm font-medium ${light ? "text-ink/55" : "text-white/55"}`}>{data.hero.priceLabel}</p>
-            <p className="mt-2 font-display text-[clamp(3.5rem,11vw,6.5rem)] font-medium leading-none tracking-[-0.04em]">
-              {data.hero.price}
-            </p>
-            <p className={`mt-5 leading-relaxed text-pretty ${light ? "text-ink/65" : "text-white/60"}`}>
+            <PriceBadge
+              lead={data.hero.priceLabel}
+              amount={data.hero.price}
+              tone={light ? "signal" : "calm"}
+              size="lg"
+            />
+            <p className={`mt-7 leading-relaxed text-pretty ${light ? "text-ink/65" : "text-white/60"}`}>
               {data.hero.priceNote}
             </p>
           </div>
@@ -151,7 +155,7 @@ function Offer({ t, track }: { t: Dictionary; track: TrackId }) {
 
         <div className="mt-16 grid gap-x-12 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {offer.items.map((item, i) => (
-            <Reveal key={item.title} delay={(i % 3) * 0.06} className="border-t-2 border-ink pt-6">
+            <Reveal key={item.title} delay={(i % 3) * 0.08} className="draw-line pt-6 text-ink">
               <h3 className="font-display text-xl font-medium tracking-tight text-ink sm:text-2xl">{item.title}</h3>
               <p className="mt-3 leading-relaxed text-ink/60 text-pretty">{item.description}</p>
               <ul className="mt-5 space-y-2">
